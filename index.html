@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liza Designer - Design Engineer</title>
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --bg-card-hover: rgba(255, 255, 255, 0.08);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --dribbble-pink: #ea4c89;
+            --instagram-purple: #E4405F;
+            --telegram-blue: #0088cc;
+            --email-green: #34A853;
+            --glass-blur: blur(10px);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(234, 76, 137, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(0, 136, 204, 0.1) 0px, transparent 50%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+            grid-auto-rows: minmax(150px, auto);
+        }
+
+        /* Glassmorphism Card Base */
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 30px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Profile Card - Large */
+        .profile-card {
+            grid-column: span 12;
+            grid-row: span 2;
+            display: flex;
+            flex-direction: row;
+            gap: 40px;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 24px;
+            object-fit: cover;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile-info h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, 0.7) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .profile-info .profession {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        /* Social Card Styles */
+        .social-card {
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .social-icon {
+            font-size: 3rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--text-secondary);
+        }
+
+        .social-card:hover .social-icon {
+            transform: scale(1.3);
+        }
+
+        .social-card:hover .social-label {
+            color: var(--text-primary);
+        }
+
+        /* Brand Colors on Hover */
+        .social-card.dribbble:hover .social-icon {
+            color: var(--dribbble-pink);
+        }
+
+        .social-card.instagram:hover .social-icon {
+            color: var(--instagram-purple);
+        }
+
+        .social-card.telegram:hover .social-icon {
+            color: var(--telegram-blue);
+        }
+
+        .social-card.email:hover .social-icon {
+            color: var(--email-green);
+        }
+
+        .social-label {
+            margin-top: 15px;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+            text-align: center;
+        }
+
+        /* Grid Layout for Social Cards - All Same Size */
+        .dribbble-card,
+        .instagram-card,
+        .telegram-card,
+        .email-card {
+            grid-column: span 6;
+            grid-row: span 1;
+            min-height: 180px;
+        }
+
+        /* Responsive Design - Mobile First */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .bento-grid {
+                grid-template-columns: repeat(6, 1fr);
+                gap: 15px;
+            }
+
+            .profile-card {
+                grid-column: span 6;
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .profile-image {
+                width: 150px;
+                height: 150px;
+            }
+
+            .profile-info h1 {
+                font-size: 2rem;
+            }
+
+            .profile-info .profession {
+                font-size: 1.2rem;
+            }
+
+            .dribbble-card,
+            .instagram-card,
+            .telegram-card,
+            .email-card {
+                grid-column: span 6;
+                grid-row: span 1;
+                min-height: 150px;
+            }
+
+            .social-icon {
+                font-size: 2.5rem;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .profile-card,
+            .dribbble-card,
+            .instagram-card,
+            .telegram-card,
+            .email-card {
+                grid-column: span 1;
+            }
+
+            .profile-image {
+                width: 120px;
+                height: 120px;
+            }
+
+            .profile-info h1 {
+                font-size: 1.75rem;
+            }
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="bento-grid">
+            <!-- Profile Card -->
+            <div class="card profile-card">
+                <img src="photo for portfolio.jpg" alt="Liza Designer" class="profile-image" />
+                <div class="profile-info">
+                    <h1>Liza Designer</h1>
+                    <p class="profession">Design Engineer</p>
+                </div>
+            </div>
+
+            <!-- Dribbble Card -->
+            <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" class="card social-card dribbble-card dribbble" aria-label="Перейти до Dribbble портфоліо">
+                <i class="fa-brands fa-dribbble social-icon" aria-hidden="true"></i>
+                <span class="social-label">Основне портфоліо</span>
+                <span class="sr-only">Відкрити Dribbble портфоліо</span>
+            </a>
+
+            <!-- Instagram Card -->
+            <a href="https://www.instagram.com/lizkhl/?hl=en" target="_blank" rel="noopener noreferrer" class="card social-card instagram-card instagram" aria-label="Перейти до Instagram лайфстайл">
+                <i class="fa-brands fa-instagram social-icon" aria-hidden="true"></i>
+                <span class="social-label">Лайфстайл</span>
+                <span class="sr-only">Відкрити Instagram профіль</span>
+            </a>
+
+            <!-- Telegram Card -->
+            <a href="https://t.me/liza_pro_design" target="_blank" rel="noopener noreferrer" class="card social-card telegram-card telegram" aria-label="Написати в Telegram">
+                <i class="fa-brands fa-telegram social-icon" aria-hidden="true"></i>
+                <span class="social-label">Контакти</span>
+                <span class="sr-only">Відкрити Telegram для контактів</span>
+            </a>
+
+            <!-- Email Card -->
+            <a href="mailto:tviy_email@gmail.com" class="card social-card email-card email" aria-label="Надіслати email">
+                <i class="fa-solid fa-envelope social-icon" aria-hidden="true"></i>
+                <span class="social-label">Email</span>
+                <span class="sr-only">Надіслати email на tviy_email@gmail.com</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
